@@ -1,0 +1,61 @@
+@{
+    ViewData["Title"] = "Image Gallery";
+}
+
+<h2 class="title">Interactive Image Gallery</h2>
+
+<div class="gallery-grid">
+
+    <div class="gallery-item">
+        <img src="~/images/g1.jpeg" alt="Nature" />
+        <div class="caption">Nature View</div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="~/images/g2.jpeg" alt="Mountains" />
+        <div class="caption">Mountain View</div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="~/images/g3.jpeg" alt="City" />
+        <div class="caption">City Life</div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="~/images/g4.jpeg" alt="Beach" />
+        <div class="caption">Beach Side</div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="~/images/g5.jpeg" alt="Forest" />
+        <div class="caption">Green Forest</div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="~/images/g6.jpeg" alt="Sunset" />
+        <div class="caption">Sunset View</div>
+    </div>
+
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox">
+    <img id="lightbox-img" />
+</div>
+
+<script>
+    const images = document.querySelectorAll(".gallery-item img");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+
+    images.forEach(img => {
+        img.addEventListener("click", () => {
+            lightbox.style.display = "flex";
+            lightboxImg.src = img.src;
+        });
+    });
+
+    lightbox.addEventListener("click", () => {
+        lightbox.style.display = "none";
+    });
+</script>

@@ -1,0 +1,107 @@
+<!-- File: Faq.cshtml | Practical-4 -->
+
+@{
+    ViewData["Title"] = "FAQ";
+}
+
+<div class="container">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggle(0)">
+            What is ASP.NET Core?
+        </div>
+        <div class="faq-answer">
+            ASP.NET Core is a modern framework used to build fast and secure web applications.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggle(1)">
+            What is Razor View?
+        </div>
+        <div class="faq-answer">
+            Razor View allows developers to combine HTML with C# code in web pages.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggle(2)">
+            Why JavaScript is used?
+        </div>
+        <div class="faq-answer">
+            JavaScript is used to make web pages interactive and dynamic without page reload.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggle(3)">
+            What is MVC?
+        </div>
+        <div class="faq-answer">
+            MVC stands for Model View Controller and helps in organizing application code.
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background: #0f172a;
+        font-family: Segoe UI, sans-serif;
+        color: #fff;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: 50px auto;
+        background: #020617;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #38bdf8;
+    }
+
+    .faq-item {
+        margin-bottom: 12px;
+    }
+
+    .faq-question {
+        background: #1e293b;
+        padding: 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .faq-question:hover {
+        background: #334155;
+    }
+
+    .faq-answer {
+        display: none;
+        background: #020617;
+        padding: 14px;
+        border-left: 3px solid #38bdf8;
+        margin-top: 6px;
+        border-radius: 6px;
+        color: #e5e7eb;
+    }
+</style>
+
+<script>
+    function toggle(index) {
+        let answers = document.getElementsByClassName("faq-answer");
+
+        for (let i = 0; i < answers.length; i++) {
+            answers[i].style.display = "none";
+        }
+
+        answers[index].style.display = "block";
+    }
+</script>

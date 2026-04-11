@@ -1,0 +1,35 @@
+@{
+    ViewData["Title"] = "Booking";
+}
+
+<div class="box">
+    <h2>Booking</h2>
+
+    <form method="post" action="/Booking/Add">
+        <input type="text" name="name" placeholder="Name" required />
+        <input type="date" name="date" required />
+        <input type="text" name="place" placeholder="Place" required />
+        <input type="text" name="people" placeholder="People" required />
+        <button>Book</button>
+    </form>
+
+    <ul>
+        @foreach (var item in ViewBag.Data)
+        {
+            <li>@item</li>
+        }
+    </ul>
+
+    @if (ViewBag.Data.Count > 0)
+    {
+        <a href="/Tour" class="next-btn">View Dashboard</a>
+    }
+</div>
+
+<style>
+body { background:#0f172a; color:white; font-family:Segoe UI; }
+.box { width:400px; margin:40px auto; background:#020617; padding:20px; border-radius:10px; }
+input,button { width:100%; margin:5px 0; padding:10px; border-radius:6px; border:none; }
+button { background:#ec4899; }
+.next-btn { display:block; margin-top:10px; text-align:center; background:#22c55e; padding:10px; border-radius:6px; text-decoration:none; color:black; }
+</style>

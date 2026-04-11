@@ -1,0 +1,96 @@
+<!-- File: Calculator.cshtml | Practical-3 -->
+
+@{
+    ViewData["Title"] = "Calculator";
+}
+
+<div class="calc">
+    <div id="screen">0</div>
+
+    <div class="keys">
+        <button class="btn ac" onclick="clearAll()">AC</button>
+        <button class="btn op" onclick="setOp('/')">÷</button>
+        <button class="btn op" onclick="setOp('*')">×</button>
+        <button class="btn op" onclick="setOp('-')">−</button>
+
+        <button class="btn" onclick="add('7')">7</button>
+        <button class="btn" onclick="add('8')">8</button>
+        <button class="btn" onclick="add('9')">9</button>
+        <button class="btn op" onclick="setOp('+')">+</button>
+
+        <button class="btn" onclick="add('4')">4</button>
+        <button class="btn" onclick="add('5')">5</button>
+        <button class="btn" onclick="add('6')">6</button>
+
+        <button class="btn" onclick="add('1')">1</button>
+        <button class="btn" onclick="add('2')">2</button>
+        <button class="btn" onclick="add('3')">3</button>
+
+        <button class="btn zero" onclick="add('0')">0</button>
+        <button class="btn" onclick="add('.')">.</button>
+        <button class="btn eq" onclick="calc()">=</button>
+    </div>
+</div>
+
+<style>
+    body { background:#111; font-family:Segoe UI,sans-serif; }
+
+    .calc {
+        width:300px; margin:40px auto; padding:18px;
+        background:#000; border-radius:20px;
+        box-shadow:0 15px 40px rgba(0,0,0,.6);
+    }
+
+    #screen {
+        color:#fff; font-size:32px; text-align:right;
+        margin-bottom:15px; min-height:45px;
+    }
+
+    .keys { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+
+    .btn {
+        height:55px; border:none; border-radius:50%;
+        background:#333; color:#fff; font-size:18px;
+        cursor:pointer;
+    }
+
+    .btn:hover { background:#555; }
+
+    .op { background:#ff9500; color:#000; }
+    .ac { background:#ff3b30; }
+    .eq { background:#34c759; color:#000; }
+    .zero { grid-column:span 2; border-radius:30px; }
+</style>
+
+<script>
+    let cur = "0", prev = null, op = null;
+    const screen = document.getElementById("screen");
+
+    function show(){ screen.innerText = cur; }
+
+    function add(v){
+        cur = (cur==="0" && v!==".") ? v : cur + v;
+        show();
+    }
+
+    function setOp(o){
+        if(op) calc();
+        prev = cur; op = o; cur = "0";
+    }
+
+    function calc(){
+        if(!op || prev===null) return;
+        let a = parseFloat(prev), b = parseFloat(cur), r = 0;
+        if(op==="+") r = a+b;
+        if(op==="-") r = a-b;
+        if(op==="*") r = a*b;
+        if(op==="/") r = (b===0) ? "Error" : a/b;
+        cur = r.toString(); op = null; prev = null; show();
+    }
+
+    function clearAll(){
+        cur="0"; prev=null; op=null; show();
+    }
+
+    show();
+</script>

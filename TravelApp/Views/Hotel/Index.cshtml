@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "Hotel";
+}
+
+<div class="box">
+    <h2>Add Hotel</h2>
+
+    <form method="post" action="/Hotel/Add">
+        <input type="text" name="name" placeholder="Name" required />
+        <input type="text" name="location" placeholder="Location" required />
+        <input type="text" name="rating" placeholder="Rating" required />
+        <input type="text" name="amenities" placeholder="Amenities" />
+        <input type="text" name="room" placeholder="Room" />
+        <button>Add</button>
+    </form>
+
+    <ul>
+        @foreach (var item in ViewBag.Data)
+        {
+            <li>@item</li>
+        }
+    </ul>
+
+    @if (ViewBag.Data.Count > 0)
+    {
+        <a href="/Booking" class="next-btn">Next → Booking</a>
+    }
+</div>
+
+<style>
+body { background:#0f172a; color:white; font-family:Segoe UI; }
+.box { width:400px; margin:40px auto; background:#020617; padding:20px; border-radius:10px; }
+input,button { width:100%; margin:5px 0; padding:10px; border-radius:6px; border:none; }
+button { background:#f59e0b; }
+.next-btn { display:block; margin-top:10px; text-align:center; background:#22c55e; padding:10px; border-radius:6px; text-decoration:none; color:black; }
+</style>

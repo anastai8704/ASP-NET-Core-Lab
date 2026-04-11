@@ -1,0 +1,24 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container">
+    <h2>Final Dashboard</h2>
+
+    <h3>Destinations</h3>
+    <ul>@foreach(var i in ViewBag.Destinations){<li>@i</li>}</ul>
+
+    <h3>Packages</h3>
+    <ul>@foreach(var i in ViewBag.Packages){<li>@i</li>}</ul>
+
+    <h3>Hotels</h3>
+    <ul>@foreach(var i in ViewBag.Hotels){<li>@i</li>}</ul>
+
+    <h3>Bookings</h3>
+    <ul>@foreach(var i in ViewBag.Bookings){<li>@i</li>}</ul>
+</div>
+
+<style>
+body { background:#0f172a; color:white; font-family:Segoe UI; }
+.container { width:600px; margin:40px auto; }
+</style>

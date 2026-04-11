@@ -1,0 +1,14 @@
+@model Practical9.Models.Feedback
+
+<div class="container mt-4">
+    <h2>Add Feedback</h2>
+
+    <form method="post" class="card p-4 shadow">
+
+        <input asp-for="Name" class="form-control mb-2" placeholder="Enter Name" />
+        <input asp-for="Email" class="form-control mb-2" placeholder="Enter Email" />
+        <textarea asp-for="Message" class="form-control mb-2" placeholder="Enter Message"></textarea>
+
+        <button class="btn btn-primary">Submit</button>
+    </form>
+</div>

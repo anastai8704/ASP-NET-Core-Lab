@@ -1,0 +1,35 @@
+@model List<Practical9.Models.Feedback>
+
+<div class="container mt-4">
+    <h2 class="text-center text-primary">Feedback System</h2>
+
+    <a class="btn btn-success mb-3" href="/Feedback/Create">+ Add Feedback</a>
+
+    <table class="table table-hover table-bordered shadow">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Message</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Email</td>
+                <td>@item.Message</td>
+                <td>@item.Date.ToShortDateString()</td>
+                <td>
+                    <a class="btn btn-warning btn-sm" href="/Feedback/Edit/@item.Id">Edit</a>
+                    <a class="btn btn-danger btn-sm" href="/Feedback/Delete/@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
