@@ -1,0 +1,16 @@
+# Security-focused configuration; version-update PRs disabled.
+# Security updates require the corresponding repository settings to be enabled.
+version: 2
+updates:
+  - package-ecosystem: "nuget"
+    directories:
+      - "/Calculator"
+      - "/FAQPage"
+      - "/FeedbackApp"
+      - "/Practical1"
+      - "/Practical9"
+      - "/TravelApp"
+      - "/gellery"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
